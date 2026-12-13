@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the CC0 source art listed in assets/sources.json.
 
-Run from Games/RotorCadet:
+Run from the repository root:
   python3 tools/fetch_assets.py                 # resolve and download from Poly Haven / ambientCG
   python3 tools/fetch_assets.py --mirror URL    # use the mirrored tarball instead (cloud sessions)
   python3 tools/fetch_assets.py --make-tar OUT  # pack assets/cache + the lock into a tarball

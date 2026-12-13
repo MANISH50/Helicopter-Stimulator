@@ -8,7 +8,7 @@ G="${GODOT:?set GODOT to the Godot 4.3 editor binary}"
 CLEAN="${PACK_CHECK_DIR:-${RUNNER_TEMP:-/tmp}/rotorcadet-packcheck}"
 rm -rf "$CLEAN"
 mkdir -p "$CLEAN"
-tar --exclude=./dlc --exclude=./.godot --exclude=./export --exclude=./assets/cache --exclude=./build -cf - . | tar -xf - -C "$CLEAN"
+tar --exclude=./.git --exclude=./dlc --exclude=./.godot --exclude=./export --exclude=./assets/cache --exclude=./build -cf - . | tar -xf - -C "$CLEAN"
 timeout 900 "$G" --headless --import --path "$CLEAN" > /dev/null 2>&1 || true
 list=""
 for p in "$@"; do

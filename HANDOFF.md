@@ -8,14 +8,14 @@ RotorCadet is a beginner-friendly Android helicopter sim:
 - Unlike SkyCadet, it uses **real art**: CC0 photo-scanned textures, plus models made by our own Blender scripts. That art comes in **cloud packs** on GitHub Releases, not in the APK.
 
 **Delivery:**
-- Push to branch `ccr-bf2da875-ax0l4b`.
+- Work on a feature branch, then merge to `main`. CI runs on every push.
 - The workflow `.github/workflows/rotorcadet-android.yml` runs these jobs: `sources` → `art` → `test` → `publish-packs` + `android`.
 - The APK artifact is **RotorCadet-debug-apk**.
 
 **Milestones:**
 - M1 "Look test" is done.
 - Next is M2 "Flight school": the full flight model, lessons H1–H9, the City pack and Full gating.
-- The agreed plan for M2–M5 is in the root `CLAUDE.md` roadmap.
+- The agreed plan for M2–M5 is in `CLAUDE.md` (roadmap).
 
 ## Where things are
 | Area | Files |
@@ -40,7 +40,7 @@ RotorCadet is a beginner-friendly Android helicopter sim:
 - `touch_button.gd`
 - `tests/check_scripts.gd`
 
-Fix bugs in both games where they apply.
+SkyCadet lives in the MANISH50/SecretVaultApp repository (`Games/SkyCadet`); fix bugs in both games where they apply.
 
 ## Art pipeline (all build tools in `tools/`, which Godot ignores)
 1. **CC0 sources.**
@@ -49,7 +49,7 @@ Fix bugs in both games where they apply.
    - This session can't reach Poly Haven or ambientCG, but CI can. The `sources` job mirrors everything to the `rotorcadet-sources` release as `sources-<hash of sources.json>.tar`.
    - To use the mirror here:
      ```
-     curl -L -o /tmp/s.tar https://github.com/MANISH50/SecretVaultApp/releases/download/rotorcadet-sources/sources-<hash>.tar
+     curl -L -o /tmp/s.tar https://github.com/MANISH50/Helicopter-Stimulator/releases/download/rotorcadet-sources/sources-<hash>.tar
      python3 tools/fetch_assets.py --mirror file:///tmp/s.tar
      ```
    - After changing `sources.json`, push. Once CI has mirrored it, pull the mirror and commit the new `sources.lock.json`.
@@ -73,8 +73,10 @@ Fix bugs in both games where they apply.
 
 ## Local setup (cloud container)
 ```
-G=~/godot/Godot_v4.3-stable_linux.x86_64        # same install as SkyCadet (see root CLAUDE.md)
-cd Games/RotorCadet
+mkdir -p ~/godot && cd ~/godot
+curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip && unzip -oq g.zip
+G=~/godot/Godot_v4.3-stable_linux.x86_64
+cd <this repository>
 python3 tools/bake_region.py                    # once, or after changing the region layout
 $G --headless --import --path .                 # also after adding a class_name
 ```

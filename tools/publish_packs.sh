@@ -11,7 +11,7 @@ TAG="${2:-rotorcadet-packs-dev}"
 R="${GITHUB_REPOSITORY:?set GITHUB_REPOSITORY}"
 if ! gh release view "$TAG" -R "$R" > /dev/null 2>&1; then
   gh release create "$TAG" -R "$R" --prerelease --title "RotorCadet art packs ($TAG)" \
-    --notes "Art packs the RotorCadet app downloads (manifest.json lists them). Built by CI from Games/RotorCadet; do not edit by hand."
+    --notes "Art packs the RotorCadet app downloads (manifest.json lists them). Built by CI from this repository; do not edit by hand."
 fi
 gh release view "$TAG" -R "$R" --json assets --jq '.assets[].name' > "$D/assets.txt"
 rm -rf "$D/old" && mkdir -p "$D/old"

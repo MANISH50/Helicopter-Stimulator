@@ -1,12 +1,12 @@
 # RotorCadet Heli Academy
 
-A beginner-friendly helicopter flight sim for Android, built with Godot 4.3 (GDScript, Mobile renderer). It is the sister game of SkyCadet (`Games/SkyCadet`).
+A beginner-friendly helicopter flight sim for Android, built with Godot 4.3 (GDScript, Mobile renderer). It is the sister game of SkyCadet (in the MANISH50/SecretVaultApp repository).
 
 - **Learn to fly a helicopter** with realistic physics and beginner help.
 - **Real art from the cloud.** Photo-scanned textures and detailed models come in downloadable packs, so the app stays small (about 25 MB).
 - **Business model:** free, with a one-time Full unlock (`full_rotor`), which arrives in a later milestone.
 
-The full plan (helicopters, lessons, regions, milestones M1–M5) is in the repo history and HANDOFF.md. This file lists what each version does.
+The roadmap (milestones M1–M5) is in CLAUDE.md; how the code is organised is in HANDOFF.md. This file lists what each version does.
 
 ## M1 "Look test" (v0.1)
 Use this build to judge the look and the feel on your phone.

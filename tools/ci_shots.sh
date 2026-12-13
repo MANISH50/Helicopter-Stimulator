@@ -31,6 +31,6 @@ echo "render check: $n screenshots"
 if [ "${UPLOAD:-0}" = "1" ]; then
   R="${GITHUB_REPOSITORY:?}"
   gh release view rotorcadet-ci-shots -R "$R" > /dev/null 2>&1 || gh release create rotorcadet-ci-shots -R "$R" --prerelease \
-    --title "RotorCadet render check (latest CI screenshots)" --notes "Screenshots from the latest CI run of Games/RotorCadet, rendered on the CPU. Replaced on every run."
+    --title "RotorCadet render check (latest CI screenshots)" --notes "Screenshots from the latest CI run, rendered on the CPU. Replaced on every run."
   gh release upload rotorcadet-ci-shots -R "$R" "$OUT"/*.jpg --clobber
 fi

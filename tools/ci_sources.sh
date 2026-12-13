@@ -21,7 +21,7 @@ cp assets/fetch_report.json "$TMP/fetch_report-$H.json"
 if [ "${UPLOAD:-0}" = "1" ]; then
   gh release view rotorcadet-sources >/dev/null 2>&1 || gh release create rotorcadet-sources --prerelease \
     --title "RotorCadet source art (CC0 mirror)" \
-    --notes "Mirror of the CC0 textures listed in Games/RotorCadet/assets/sources.json (Poly Haven, ambientCG). Used by CI and cloud sessions to build the art packs."
+    --notes "Mirror of the CC0 textures listed in assets/sources.json (Poly Haven, ambientCG). Used by CI and cloud sessions to build the art packs."
   gh release upload rotorcadet-sources "$TMP/fetch_report-$H.json" --clobber
 fi
 if [ "$FAILED" = "1" ]; then
